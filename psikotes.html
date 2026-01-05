@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Psikotes Logika</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+        #container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 600px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+        }
+        .soal {
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            padding: 5px;
+            width: 60%;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 15px;
+        }
+        #hasil {
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h2>Soal Psikotes Logika</h2>
+
+        <div class="soal">
+            <p>1. 2, 4, 8, 16, ... ?</p>
+            <input type="text" id="jawaban1" placeholder="Jawaban soal 1">
+        </div>
+
+        <div class="soal">
+            <p>2. Jika semua kucing berkaki empat dan hewan berkaki empat bisa berlari, maka kucing bisa...?</p>
+            <input type="text" id="jawaban2" placeholder="Jawaban soal 2">
+        </div>
+
+        <div class="soal">
+            <p>3. Ayah lebih tua dari Ibu, dan Ibu lebih tua dari Adik. Siapa yang paling muda?</p>
+            <input type="text" id="jawaban3" placeholder="Jawaban soal 3">
+        </div>
+
+        <button onclick="cekJawaban()">Cek Semua Jawaban</button>
+
+        <div id="hasil"></div>
+    </div>
+
+    <script>
+        function cekJawaban() {
+            const j1 = document.getElementById("jawaban1").value.trim().toLowerCase();
+            const j2 = document.getElementById("jawaban2").value.trim().toLowerCase();
+            const j3 = document.getElementById("jawaban3").value.trim().toLowerCase();
+
+            let skor = 0;
+
+            if (j1 === "32") skor++;
+            if (j2.includes("berlari")) skor++;
+            if (j3 === "adik") skor++;
+
+            const hasil = document.getElementById("hasil");
+            if (skor === 3) {
+                hasil.style.color = "green";
+                hasil.innerHTML = "Hebat! Semua jawaban kamu benar.";
+            } else {
+                hasil.style.color = "red";
+                hasil.innerHTML = `Kamu menjawab benar ${skor} dari 3 soal. Coba lagi ya!`;
+            }
+        }
+    </script>
+</body>
+</html>

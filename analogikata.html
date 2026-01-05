@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Psikotes Analogi Kata</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f8f8;
+            padding: 20px;
+        }
+        #container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 700px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        .soal {
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            padding: 6px;
+            width: 70%;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        #hasil {
+            margin-top: 25px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h2>Psikotes Analogi Kata</h2>
+
+        <div class="soal">
+            <p>1. Panas : Matahari = Dingin : ... ?</p>
+            <input type="text" id="jawaban1" placeholder="Jawaban soal 1">
+        </div>
+
+        <div class="soal">
+            <p>2. Pensil : Menulis = Pisau : ... ?</p>
+            <input type="text" id="jawaban2" placeholder="Jawaban soal 2">
+        </div>
+
+        <div class="soal">
+            <p>3. Buku : Membaca = Musik : ... ?</p>
+            <input type="text" id="jawaban3" placeholder="Jawaban soal 3">
+        </div>
+
+        <div class="soal">
+            <p>4. Pandai : Pintar = Kuat : ... ?</p>
+            <input type="text" id="jawaban4" placeholder="Jawaban soal 4">
+        </div>
+
+        <div class="soal">
+            <p>5. Roda : Mobil = Sayap : ... ?</p>
+            <input type="text" id="jawaban5" placeholder="Jawaban soal 5">
+        </div>
+
+        <button onclick="cekJawaban()">Cek Jawaban</button>
+
+        <div id="hasil"></div>
+    </div>
+
+    <script>
+        function cekJawaban() {
+            const j1 = document.getElementById("jawaban1").value.trim().toLowerCase();
+            const j2 = document.getElementById("jawaban2").value.trim().toLowerCase();
+            const j3 = document.getElementById("jawaban3").value.trim().toLowerCase();
+            const j4 = document.getElementById("jawaban4").value.trim().toLowerCase();
+            const j5 = document.getElementById("jawaban5").value.trim().toLowerCase();
+
+            let skor = 0;
+
+            if (j1 === "es" || j1 === "kulkas") skor++;
+            if (j2 === "membelah" || j2 === "menusuk.") skor++;
+            if (j3 === "mendengarkan" || j3 === "mendengar") skor++;
+            if (j4 === "tangguh" || j4 === "perkasa") skor++;
+            if (j5 === "pesawat" || j5 === "kapal terbang") skor++;
+
+            const hasil = document.getElementById("hasil");
+            if (skor === 5) {
+                hasil.style.color = "green";
+                hasil.innerHTML = "Hebat! Semua jawaban kamu benar!";
+            } else {
+                hasil.style.color = "red";
+                hasil.innerHTML = `Kamu menjawab benar ${skor} dari 5 soal. Coba lagi untuk hasil maksimal!`;
+            }
+        }
+    </script>
+</body>
+</html>

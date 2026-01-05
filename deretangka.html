@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Psikotes Deret Angka</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        #container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 650px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+        }
+        .soal {
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            padding: 6px;
+            width: 60%;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        #hasil {
+            margin-top: 25px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h2>Psikotes Deret Angka</h2>
+
+        <div class="soal">
+            <p>1. 3, 6, 9, 12, ... ?</p>
+            <input type="text" id="jawaban1" placeholder="Jawaban soal 1">
+        </div>
+
+        <div class="soal">
+            <p>2. 2, 4, 8, 16, ... ?</p>
+            <input type="text" id="jawaban2" placeholder="Jawaban soal 2">
+        </div>
+
+        <div class="soal">
+            <p>3. 5, 10, 20, 40, ... ?</p>
+            <input type="text" id="jawaban3" placeholder="Jawaban soal 3">
+        </div>
+
+        <div class="soal">
+            <p>4. 100, 90, 80, 70, ... ?</p>
+            <input type="text" id="jawaban4" placeholder="Jawaban soal 4">
+        </div>
+
+        <div class="soal">
+            <p>5. 1, 1, 2, 3, 5, 8, ... ?</p>
+            <input type="text" id="jawaban5" placeholder="Jawaban soal 5">
+        </div>
+
+        <button onclick="cekJawaban()">Cek Jawaban</button>
+
+        <div id="hasil"></div>
+    </div>
+
+    <script>
+        function cekJawaban() {
+            const j1 = document.getElementById("jawaban1").value.trim();
+            const j2 = document.getElementById("jawaban2").value.trim();
+            const j3 = document.getElementById("jawaban3").value.trim();
+            const j4 = document.getElementById("jawaban4").value.trim();
+            const j5 = document.getElementById("jawaban5").value.trim();
+
+            let skor = 0;
+
+            if (j1 === "15") skor++;
+            if (j2 === "32") skor++;
+            if (j3 === "80") skor++;
+            if (j4 === "60") skor++;
+            if (j5 === "13") skor++;
+
+            const hasil = document.getElementById("hasil");
+            if (skor === 5) {
+                hasil.style.color = "green";
+                hasil.innerHTML = "Selamat! Semua jawaban kamu benar!";
+            } else {
+                hasil.style.color = "red";
+                hasil.innerHTML = `Kamu menjawab benar ${skor} dari 5 soal. Terus berlatih ya!`;
+            }
+        }
+    </script>
+</body>
+</html>
